@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prank Surprise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color:hsl(229, 72%, 55%);
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 500px;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            opacity: 0.8;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .button {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            background: linear-gradient(45deg, #58940f, #ff6b6b);
+        }
+
+        .button:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px) scale(0.8);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            margin-top: 40px;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .arabic-text {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+            font-family: 'Arial Black', sans-serif;
+            animation: bounceIn 1s ease-out;
+        }
+
+        .banknote {
+            max-width: 300px;
+            max-height: 40vh;
+            width: auto;
+            height: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 0.8;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .button {
+                padding: 15px 30px;
+                font-size: 1.2rem;
+            }
+
+            .arabic-text {
+                font-size: 1.8rem;
+            }
+
+            .banknote {
+                max-width: 250px;
+                max-height: 30vh;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .arabic-text {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 اضغط هنا للمفاجأة 🎉</h1>
+        <button class="button" onclick="revealSurprise()">Click Here</button>
+        <div id="surprise" class="reveal">
+            <div class="arabic-text">هاك هاي الخمسمية مالتك حبيبي 😂💸</div>
+            <img src="20170616220529!IraqP92-500Dinars-2004_f.jpg" alt="Iraqi 500 Dinar" class="banknote">
+        </div>
+    </div>
+
+    <script>
+        function revealSurprise() {
+            const surprise = document.getElementById('surprise');
+            surprise.classList.add('show');
+            document.querySelector('.button').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
